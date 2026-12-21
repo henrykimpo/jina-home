@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 홈페이지 만들기 — 설계사용 프롬프트</title>
+<meta name="description" content="클로드에 붙여넣고 내 정보만 채우면 개인 홈페이지가 나옵니다. 터미널·설치 없이 됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="박진아 · 보험설계사">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://henrykimpo.github.io/jina-home/prompt.html">
+<meta property="og:title" content="내 홈페이지 만들기 — 설계사용 프롬프트">
+<meta property="og:description" content="클로드에 붙여넣고 내 정보만 채우면 개인 홈페이지가 나옵니다. 터미널·설치 없이 됩니다.">
+<meta property="og:image" content="https://henrykimpo.github.io/jina-home/og-c.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F4F0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#171316" media="(prefers-color-scheme:dark)">
+<style>
+  :root{
+    --ground:#F7F4F0; --panel:#FFFFFF; --ink:#241B1E; --ink-2:#6E6064; --ink-3:#9D9094;
+    --rule:#E5DED7; --accent:#6A2E3E; --accent-soft:#6A2E3E0F; --brass:#9A6E35;
+    --code:#FBF9F6;
+    --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --serif:"나눔명조",NanumMyeongjo,"Noto Serif KR",serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#171316; --panel:#1E181C; --ink:#F1EAEA; --ink-2:#B3A6A9; --ink-3:#8B7E82;
+      --rule:#2E262B; --accent:#E2A5B5; --accent-soft:#E2A5B516; --brass:#D2A464; --code:#140F12;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#171316; --panel:#1E181C; --ink:#F1EAEA; --ink-2:#B3A6A9; --ink-3:#8B7E82;
+    --rule:#2E262B; --accent:#E2A5B5; --accent-soft:#E2A5B516; --brass:#D2A464; --code:#140F12;
+  }
+  :root[data-theme="light"]{
+    --ground:#F7F4F0; --panel:#FFFFFF; --ink:#241B1E; --ink-2:#6E6064; --ink-3:#9D9094;
+    --rule:#E5DED7; --accent:#6A2E3E; --accent-soft:#6A2E3E0F; --brass:#9A6E35; --code:#FBF9F6;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--ground); color:var(--ink); font-family:var(--sans);
+    font-size:17px; line-height:1.78; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:780px; margin:0 auto; padding:clamp(1.75rem,5vw,3.5rem) clamp(1.1rem,5vw,2rem) 4rem;}
+  h1,h2{font-family:var(--serif); font-weight:800; margin:0; letter-spacing:-.02em; text-wrap:balance; line-height:1.3;}
+  h1{font-size:clamp(1.8rem,5vw,2.6rem);}
+  h2{font-size:clamp(1.2rem,3vw,1.5rem);}
+  p{margin:0; text-wrap:pretty;}
+  .lead{color:var(--ink-2); margin-top:.9rem;}
+  .eyebrow{font-size:.72rem; font-weight:700; letter-spacing:.12em; color:var(--ink-3); margin-bottom:.7rem;}
+
+  section{margin-top:clamp(2.25rem,5vw,3rem);}
+  .steps{display:flex; flex-direction:column; border-top:1px solid var(--rule); margin-top:1.25rem;}
+  .step{display:grid; grid-template-columns:1.9rem minmax(0,1fr); gap:.2rem 0; padding-block:1rem; border-bottom:1px solid var(--rule); align-items:baseline;}
+  .step .n{font-family:var(--serif); font-weight:800; color:var(--brass);}
+  .step b{font-size:1rem;}
+  .step p{grid-column:2; font-size:.93rem; color:var(--ink-2);}
+  .step a{color:var(--accent); font-weight:700;}
+
+  .box{margin-top:1.25rem; border:1px solid var(--rule); background:var(--panel); border-radius:3px; overflow:hidden;}
+  .box-top{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem .9rem; border-bottom:1px solid var(--rule); background:var(--code);}
+  .box-top span{font-size:.78rem; font-weight:700; color:var(--ink-3);}
+  button.copy{
+    font-family:inherit; font-size:.82rem; font-weight:800; cursor:pointer;
+    background:var(--accent); color:#FFF; border:0; border-radius:999px; padding:.45rem 1.1rem;
+    transition:filter .15s ease;
+  }
+  button.copy:hover{filter:brightness(1.12);}
+  button.copy.done{background:var(--brass);}
+  pre{
+    margin:0; padding:1rem .95rem; max-height:22rem; overflow:auto;
+    font-family:var(--mono); font-size:.8rem; line-height:1.65; white-space:pre-wrap;
+    word-break:keep-all; color:var(--ink-2); background:var(--panel);
+  }
+  .hint{margin-top:.6rem; font-size:.82rem; color:var(--ink-3);}
+
+  ul{margin:.9rem 0 0; padding-left:1.1rem; color:var(--ink-2);}
+  li{margin-top:.5rem; font-size:.95rem;}
+  li b{color:var(--ink);}
+  .warn{margin-top:1.25rem; border-left:3px solid var(--accent); background:var(--accent-soft); padding:.9rem 1.1rem;}
+  .warn p{font-size:.93rem;}
+  .warn p + p{margin-top:.5rem;}
+
+  .samples{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.1rem;}
+  .samples a{
+    text-decoration:none; color:var(--ink-2); font-weight:600; font-size:.86rem;
+    border:1px solid var(--rule); border-radius:999px; padding:.4rem .95rem;
+  }
+  .samples a:hover{border-color:var(--accent); color:var(--accent);}
+  footer{margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--rule); font-size:.82rem; color:var(--ink-3);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">프라임에셋 구로3</p>
+  <h1>내 홈페이지, 오늘 하나 만듭시다.</h1>
+  <p class="lead">
+    아래 글을 복사해서 클로드에 붙여넣고, 맨 위 「내 정보」만 내 것으로 바꾸면 됩니다.
+    프로그램 설치도, 터미널도 필요 없습니다. 폰으로도 됩니다.
+  </p>
+
+  <section>
+    <p class="eyebrow">하는 법</p>
+    <h2>세 단계면 끝납니다</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">一</span>
+        <b>클로드를 엽니다</b>
+        <p><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 에 들어가 로그인합니다. 무료로도 됩니다.</p>
+      </div>
+      <div class="step">
+        <span class="n">二</span>
+        <b>아래 글을 복사해 붙여넣습니다</b>
+        <p>「복사」를 누르고 클로드 입력칸에 붙여넣으세요. 아직 보내지 마세요.</p>
+      </div>
+      <div class="step">
+        <span class="n">三</span>
+        <b>맨 위 「내 정보」를 내 것으로 바꿉니다</b>
+        <p>이름부터 차례로 채우고 보냅니다. 모르는 칸은 "없음" 이라고 적으세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">붙여넣을 글</p>
+    <h2>프롬프트</h2>
+    <div class="box">
+      <div class="box-top">
+        <span>클로드에 그대로 붙여넣기</span>
+        <button class="copy" type="button" id="btn">복사</button>
+      </div>
+      <pre id="src">보험설계사인 내 개인 홈페이지를 한 페이지로 만들어줘. 아래 내 정보를 쓰고, 그 밑 규칙을 지켜줘.
+
+■ 내 정보 (이 칸만 내 것으로 바꾸세요)
+
+- 이름 / 소속 :
+- 내가 하는 일을 한 줄로 :
+- 이 페이지를 볼 사람 : (고객 / 이직을 고민하는 설계사 / 둘 다 — 하나만 고르기)
+- 내가 남들과 다른 점 : (겪어본 일, 전 직업, 가족 상황, 잘 다루는 분야 — 아는 대로 편하게)
+- 고객에게 내세울 것 3~5가지 :
+- 내가 자신 있는 분야 : (예: 보상청구 / 공장·창고 화재 / 상속·증여 / 어린이 / 운전자)
+- 보여줄 숫자 : (없으면 "없음" 이라고 쓰기. 지어내지 말 것)
+- 연락 방법 : (카카오톡 1:1 오픈채팅 주소를 권장)
+- SNS 주소 : (없으면 "없음")
+- 사진 : (있으면 "있음", 없으면 "없음")
+
+■ 규칙
+
+1. 결과는 한 페이지짜리 HTML 하나로. 파일을 여러 개로 쪼개지 말고, 바깥 파일을 불러오지도 마.
+   (글꼴 주소·이미지 파일을 불러오면 다른 곳에 올렸을 때 깨진다.)
+
+2. 한글 줄바꿈을 반드시 처리해줘.
+   word-break: keep-all 과 text-wrap: pretty 를 본문 전체에 걸어줘.
+   이게 없으면 "문의와" 가 "문 / 의와" 로 잘려서 아마추어처럼 보인다.
+
+3. 글꼴은 "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui
+   순서로 지정해줘. 제목은 자간을 좁히고(-0.02em), 본문은 행간을 1.7 이상으로 넉넉히.
+
+4. 색은 내 일에 맞게 직접 골라줘. 크림색 배경 + 세리프 + 주황 포인트, 보라-파랑 그라데이션처럼
+   AI가 흔히 쓰는 조합은 피해줘. 색은 4~6개로 줄이고, 튀는 색은 한 군데에만 써.
+
+5. 밝은 화면과 어두운 화면 둘 다 보기 좋게 만들어줘.
+   색을 CSS 변수로 두고 prefers-color-scheme 와 data-theme 양쪽에서 바뀌게.
+
+6. 문의 버튼은 카카오톡 노랑(#FEE500) 바탕에 검은 글씨(#191600)로.
+   링크 색을 물려받게 하는 규칙(a{color:inherit})이 버튼을 덮지 않도록 버튼 색을 더 세게 걸어줘.
+   (이것 때문에 검은 바탕에 검은 글씨가 되는 일이 자주 생긴다.)
+
+7. 문의 문구는 "문의 남겨주세요!" 로. 연락 경로를 여러 개 늘어놓지 말고 하나만 크게.
+   첫 화면에도 문의 버튼을 하나 두고, 맨 아래에 또 하나 둬.
+
+8. 보험 내용은 내가 준 것만 써.
+   담보 이름·보장 금액·지급 기준·보험료를 네가 지어내지 마.
+   내가 안 준 숫자는 비워 두고, 필요하면 나에게 물어봐.
+
+9. 단정하는 표현을 쓰지 마.
+   "최고", "무조건", "보장해 드립니다", "반드시 받습니다" 같은 말은 빼줘.
+   내가 무엇을 하는지(행동)로 써줘. 예: "청구할 일이 생기면 같이 챙깁니다".
+
+10. 구조는 내용에 맞게 짜줘. 01/02/03 번호는 진짜 순서가 있을 때만 쓰고,
+    아니면 다른 방식으로 묶어줘.
+
+11. 사진이 "있음" 이면 사진이 들어갈 자리를 첫 화면에 크게 만들어 주고,
+    내가 나중에 사진을 넣는 방법을 알려줘.
+
+12. 다 만든 뒤에 이 페이지를 카톡으로 공유했을 때 미리보기에 제목·설명·이미지가 뜨게 하려면
+    무엇이 필요한지 알려줘.</pre>
+    </div>
+    <p class="hint">복사가 안 되면 글 위를 길게 눌러 전체 선택 후 복사하세요.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">만든 뒤</p>
+    <h2>고칠 때는 그냥 말로</h2>
+    <ul>
+      <li><b>"첫 문장을 ○○로 바꿔줘"</b> — 제목이 마음에 안 들 때</li>
+      <li><b>"대안 10개만 줘"</b> — 문구가 안 떠오를 때. 고르면 됩니다.</li>
+      <li><b>"버튼 색을 바꿔줘"</b>, <b>"글씨가 너무 작아"</b> — 보이는 대로 말하면 됩니다</li>
+      <li><b>"○○ 내용을 추가해줘"</b> — 빠진 이야기가 생각났을 때</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">꼭 지킬 것</p>
+    <h2>내보내기 전에</h2>
+    <div class="warn">
+      <p><b>지어낸 숫자는 반드시 지우세요.</b> 클로드가 그럴듯한 수치를 넣어 두는 일이 있습니다.
+        내가 준 적 없는 숫자는 그대로 두지 말고 지웁니다.</p>
+      <p><b>공개 전에 소속사 준법감시(심의)를 확인하세요.</b>
+        모집 관련 광고물로 보면 심의 대상이 될 수 있습니다.</p>
+      <p><b>사진은 얼굴이 알아보이는 것으로.</b>
+        링크를 보냈을 때 미리보기에 얼굴이 뜨면 눌러보는 사람이 늘어납니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">예시</p>
+    <h2>이렇게 나옵니다</h2>
+    <div class="samples">
+      <a href="./" target="_blank" rel="noopener">고객용</a>
+      <a href="./fc-a.html" target="_blank" rel="noopener">설계사용 A</a>
+      <a href="./fc-b.html" target="_blank" rel="noopener">설계사용 B</a>
+    </div>
+  </section>
+
+  <footer>박진아 · 프라임에셋 구로3</footer>
+</div>
+
+<script>
+  var btn = document.getElementById('btn');
+  var src = document.getElementById('src');
+  btn.addEventListener('click', function(){
+    var text = src.innerText;
+    function done(){
+      btn.textContent = '복사했습니다';
+      btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = '복사'; btn.classList.remove('done'); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ btn.textContent = '직접 복사하세요'; }
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
