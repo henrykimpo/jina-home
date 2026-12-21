@@ -19,6 +19,8 @@
     --accent:#0B4F4A;
     --accent-soft:#0B4F4A0D;
     --col:720px;
+    --kakao:#FEE500;      /* 카톡 버튼은 밝은 쪽·어두운 쪽 모두 같은 색으로 둔다 */
+    --kakao-ink:#191600;
   }
   :root[data-theme="dark"]{
     --paper:#0F1114; --warm:#171A1E; --ink:#EEF0F2; --ink-2:#A7ADB4; --ink-3:#7C828A;
@@ -97,17 +99,17 @@
   .act{display:flex; flex-direction:column; gap:.7rem; align-items:flex-start; padding-top:.75rem;}
   .btn{
     display:inline-flex; align-items:center; gap:.7rem; text-decoration:none;
-    background:var(--ink); color:var(--paper); font-weight:600; font-size:.98rem;
+    background:var(--kakao); color:var(--kakao-ink); font-weight:700; font-size:.98rem;
     padding:.95rem 1.6rem; border-radius:2px; letter-spacing:-.015em;
-    transition:background .18s ease;
+    transition:filter .18s ease, transform .18s ease;
+    box-shadow:0 10px 26px -16px rgba(16,19,23,.55);
   }
-  /* .pg a{color:inherit} 가 .btn 보다 특이도가 높아 글씨를 먹색으로 덮었다. 다시 올린다. */
-  .pg a.btn{color:var(--paper);}
-  .btn:hover{background:var(--accent);}
-  .pg a.btn:hover{color:var(--paper);}
+  /* .pg a{color:inherit} 가 .btn 보다 특이도가 높아 글씨를 덮는다. 다시 올린다. */
+  .pg a.btn,.pg a.btn:hover{color:var(--kakao-ink);}
+  .btn:hover{filter:brightness(1.05); transform:translateY(-1px);}
   .btn i{font-style:normal; opacity:.6;}
   .act small{font-size:.82rem; color:var(--ink-3);}
-  @media (prefers-reduced-motion:reduce){ .btn{transition:none;} }
+  @media (prefers-reduced-motion:reduce){ .btn{transition:none;} .btn:hover{transform:none;} }
 
   /* 숫자 */
   .figs{border-block:1px solid var(--rule); background:var(--warm);}
